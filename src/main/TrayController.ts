@@ -97,6 +97,11 @@ export class TrayController {
         action: () => { this.applicationWindow.showSection('settings'); },
       }),
       new MenuItem({
+        id: 'sendFeedback',
+        label: 'Send Feedback...',
+        action: () => { this.applicationWindow.showSection('feedback'); },
+      }),
+      new MenuItem({
         id: 'openAbout',
         label: 'About MōVoice',
         action: () => { this.applicationWindow.showSection('about'); },

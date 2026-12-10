@@ -1,4 +1,4 @@
-import { CircleHelp, History, LayoutDashboard, Sliders, BrainCircuit, ShieldCheck } from 'lucide-react';
+import { CircleHelp, History, LayoutDashboard, MessageSquare, Sliders, BrainCircuit, ShieldCheck } from 'lucide-react';
 import {
   HashRouter,
   Navigate,
@@ -11,6 +11,7 @@ import {
 import { AboutApp } from '../about/AboutApp';
 import { HistoryApp } from '../history/HistoryApp';
 import { DashboardPage } from './pages/DashboardPage';
+import { FeedbackPage } from './pages/FeedbackPage';
 import { ModelsPage } from './pages/ModelsPage';
 import { PermissionsPage } from './pages/PermissionsPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { id: 'settings' as const, label: 'Settings', Icon: Sliders },
   { id: 'models' as const, label: 'Models', Icon: BrainCircuit },
   { id: 'permissions' as const, label: 'Permissions', Icon: ShieldCheck },
+  { id: 'feedback' as const, label: 'Feedback', Icon: MessageSquare },
   { id: 'about' as const, label: 'About', Icon: CircleHelp },
 ] as const;
 
@@ -99,6 +101,7 @@ function SettingsShell(): React.JSX.Element {
                 />
               )}
             />
+            <Route path="/feedback" element={<FeedbackPage />} />
             <Route path="/about" element={<AboutApp embedded />} />
             <Route path="*" element={<Navigate to={initialPath} replace />} />
           </Routes>

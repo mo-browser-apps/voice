@@ -20,6 +20,8 @@ import { registerStatsIpc } from './settings/StatsCalculator';
 import { registerHistoryIpc } from './sessions/History';
 import { registerDesktopIpc } from './system/DesktopService';
 import { registerApplicationMetadataIpc } from './system/ApplicationMetadataService';
+import { registerFeedbackIpc } from './feedback/FeedbackService';
+import { UpdateChecker } from './system/UpdateChecker';
 
 /**
  * The application entry point.
@@ -47,6 +49,7 @@ export class Application {
   private readonly mainMenu = new MainMenu(this.applicationWindow);
   private readonly shortcutManager = new ShortcutManager();
   private readonly clipboard = new Clipboard();
+  private readonly updateChecker = new UpdateChecker(__UPDATE_SERVER_URL__);
   private readonly trayController = new TrayController(
     this.recordingController,
     this.settings,
@@ -84,6 +87,7 @@ export class Application {
     });
 
     registerDesktopIpc();
+    registerFeedbackIpc();
     registerPermissionsIpc(this.permissions, () => {
       void this.readiness.recompute();
     });
@@ -112,6 +116,10 @@ export class Application {
       this.clipboard.cancelPending();
     });
     this.settings.onShortcutKeyChanged(() => { this.trayController.refresh(); });
+
+    void this.updateChecker.checkOnStartup().catch((error: unknown) => {
+      console.warn('[Application] Update check failed:', error);
+    });
   }
 
   /**
