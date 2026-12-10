@@ -49,6 +49,7 @@ The application lives in the macOS menu bar tray. The tray menu exposes:
 - Start recording
 - Open Settings
 - Open History
+- Send Feedback
 - Open About
 - Hide Dock icon toggle
 - Launch at Login toggle
@@ -101,6 +102,18 @@ Displays all macOS permissions required by the application. Each permission entr
 - A colour-coded status indicator (e.g. granted / denied / not determined).
 - For permissions not yet granted: an **"Open in System Settings"** button.
 - A **Refresh** button to re-check the current status without restarting the app.
+
+### Feedback Page
+
+A form that sends a message to the developers through Drover: category, message, optional reply
+email, and up to 10 attached files. Besides the form contents, only the app version and basic
+system information are sent. Transcripts and recordings are never attached automatically.
+
+## Updates
+
+Release builds check for a new version at startup and offer to install it. The app menu has a
+**Check for Updates...** item. `app.updateServerUrl` in `mobrowser.conf.json` stays empty in the
+repository; the Drover release workflow fills it in, and builds without it have no update checks.
 
 ## History Dialog
 

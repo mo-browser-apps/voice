@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+/**
+ * A file the user picked for a feedback message. Its path stays in the main process.
+ */
+message FeedbackAttachmentProto {
+  /**
+   * Identifies the picked file in SendFeedbackRequest.
+   */
+  string id = 1;
+
+  /**
+   * File name without its folder.
+   */
+  string name = 2;
+
+  /**
+   * File size in bytes.
+   */
+  double size = 3;
+}
+
+/**
+ * Files chosen in the native picker, empty when the user canceled it.
+ */
+message PickFeedbackAttachmentsResponse {
+  repeated FeedbackAttachmentProto files = 1;
+}
+
+/**
+ * What the user entered in the feedback form.
+ */
+message SendFeedbackRequest {
+  /**
+   * Message text, up to 5,000 characters.
+   */
+  string text = 1;
+
+  /**
+   * One of bug, feature, question, other, or empty when not chosen.
+   */
+  string category = 2;
+
+  /**
+   * Reply address the user typed, or empty.
+   */
+  string email = 3;
+
+  /**
+   * Ids of the files to attach.
+   */
+  repeated string attachment_ids = 4;
+}
+
+/**
+ * Outcome of sending a feedback message.
+ */
+enum FeedbackResult {
+  FEEDBACK_RESULT_UNSPECIFIED = 0;
+  FEEDBACK_RESULT_SENT = 1;
+  FEEDBACK_RESULT_SENT_WITHOUT_FILES = 2;
+  FEEDBACK_RESULT_FAILED = 3;
+}
+
+/**
+ * Response with the outcome of sending a feedback message.
+ */
+message SendFeedbackResponse {
+  FeedbackResult result = 1;
+}
+
+/**
+ * User feedback contract owned by the main process.
+ */
+service FeedbackService {
+  /**
+   * Opens the native file picker and returns the chosen files.
+   */
+  rpc PickAttachments(google.protobuf.Empty) returns (PickFeedbackAttachmentsResponse);
+
+  /**
+   * Sends one feedback message with its files.
+   */
+  rpc Send(SendFeedbackRequest) returns (SendFeedbackResponse);
+}

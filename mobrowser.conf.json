@@ -9,6 +9,7 @@
     "author": "Vlad Lubenskyi",
     "copyright": "Copyright © 2026 TeamDev",
     "description": "A productivity tool for converting voice to text",
+    "updateServerUrl": "",
     "bundle": {
       "macOS": {
         "icon": "assets/app.icns",
