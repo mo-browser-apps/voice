@@ -58,5 +58,5 @@ npm run build
 Production Sentry telemetry is included only when `SENTRY_DSN` is set during the build.
 Release builds read it from the `SENTRY_DSN` GitHub Actions secret.
 
-Signed and notarized releases are built by the MoControl release workflow in
+Signed and notarized releases are built by the Drover release workflow in
 [.github/workflows/release.yml](.github/workflows/release.yml).
