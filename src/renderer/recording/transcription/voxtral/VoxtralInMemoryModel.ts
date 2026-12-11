@@ -40,22 +40,26 @@ export class VoxtralInMemoryModel implements StreamingModelStore<VoxtralRuntimeH
       return;
     }
 
-    // from_pretrained is typed to return the PreTrainedModel base class.
-    // The cast narrows to the concrete subclass we requested.
-    this.model = await VoxtralRealtimeForConditionalGeneration.from_pretrained(modelId, {
+    const model = await VoxtralRealtimeForConditionalGeneration.from_pretrained(modelId, {
       dtype: {
         audio_encoder: 'q4f16',
         embed_tokens: 'q4f16',
         decoder_model_merged: 'q4f16',
       },
       device: 'webgpu',
-    }) as VoxtralRealtimeForConditionalGeneration;
-
-    this.processor = await VoxtralRealtimeProcessor.from_pretrained(
-      modelId,
-    ) as VoxtralRealtimeProcessor;
-
-    this.currentModelId = modelId;
+    });
+    try {
+      const processor = await VoxtralRealtimeProcessor.from_pretrained(modelId);
+      if (!(model instanceof VoxtralRealtimeForConditionalGeneration) || !(processor instanceof VoxtralRealtimeProcessor)) {
+        throw new Error(`Unexpected Voxtral model or processor for ${modelId}`);
+      }
+      this.model = model;
+      this.processor = processor;
+      this.currentModelId = modelId;
+    } catch (error) {
+      await model.dispose();
+      throw error;
+    }
   }
 
   /**

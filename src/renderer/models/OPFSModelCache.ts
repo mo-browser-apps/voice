@@ -1,15 +1,10 @@
 import {
   env,
-  pipeline,
   VoxtralRealtimeForConditionalGeneration,
   VoxtralRealtimeProcessor,
   type ProgressInfo,
 } from '@huggingface/transformers';
-import {
-  COHERE_BATCH_LOAD_OPTIONS,
-  isCohereBatchModel,
-} from '../recording/transcription/cohere/CohereBatchPolicy';
-import { WHISPER_BATCH_LOAD_OPTIONS } from '../recording/transcription/whisper/WhisperBatchPolicy';
+import { loadBatchModel } from '../recording/transcription/batch/BatchModel';
 import type { ModelDefinition } from '../types/models';
 
 const OPFS_DIR = 'hf-models';
@@ -194,7 +189,7 @@ export class OPFSModelCache {
               dtype: { audio_encoder: 'q4f16', embed_tokens: 'q4f16', decoder_model_merged: 'q4f16' },
               device: 'webgpu',
               progress_callback: progressCallback,
-            }) as VoxtralRealtimeForConditionalGeneration;
+            });
             try {
               OPFSModelCache.throwIfAborted(internalController.signal);
             } finally {
@@ -204,13 +199,7 @@ export class OPFSModelCache {
           VoxtralRealtimeProcessor.from_pretrained(repo),
         ]);
       } else {
-        const loadOptions = isCohereBatchModel(repo)
-          ? COHERE_BATCH_LOAD_OPTIONS
-          : WHISPER_BATCH_LOAD_OPTIONS;
-        const pipe = await pipeline('automatic-speech-recognition', repo, {
-          ...loadOptions,
-          progress_callback: progressCallback,
-        });
+        const pipe = await loadBatchModel(repo, progressCallback);
         try {
           OPFSModelCache.throwIfAborted(internalController.signal);
         } finally {
