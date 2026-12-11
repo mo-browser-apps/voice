@@ -14,12 +14,36 @@
   {
     "id": "cohere/cohere-transcribe-03-2026",
     "label": "Cohere Transcribe",
-    "description": "State-of-the-art 2B multilingual model with best-in-class accuracy, accelerated by WebGPU.",
+    "description": "The original 2B Cohere model for multilingual dictation, accelerated by WebGPU.",
     "huggingFaceRepo": "onnx-community/cohere-transcribe-03-2026-ONNX",
     "inferenceMode": "batch",
     "speedScore": 1.0,
     "accuracyScore": 5.0,
     "fileSizeBytes": 1000000000,
+    "isMultilingual": true,
+    "isRealtime": false
+  },
+  {
+    "id": "cohere/cohere-transcribe-2.0",
+    "label": "Cohere Transcribe 2",
+    "description": "A 2B-parameter model for accurate dictation with automatic language detection across 14 languages.",
+    "huggingFaceRepo": "onnx-community/cohere-transcribe-2.0-ONNX",
+    "inferenceMode": "batch",
+    "speedScore": 2.0,
+    "accuracyScore": 5.0,
+    "fileSizeBytes": 2287381745,
+    "isMultilingual": true,
+    "isRealtime": false
+  },
+  {
+    "id": "cohere/cohere-transcribe-2.0-nano",
+    "label": "Cohere Transcribe 2 Nano",
+    "description": "A compact 450M-parameter model for fast dictation with automatic language detection across 14 languages.",
+    "huggingFaceRepo": "onnx-community/cohere-transcribe-2.0-nano-ONNX",
+    "inferenceMode": "batch",
+    "speedScore": 4.0,
+    "accuracyScore": 4.9,
+    "fileSizeBytes": 545633559,
     "isMultilingual": true,
     "isRealtime": false
   },

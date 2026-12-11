@@ -77,7 +77,7 @@ function onRecordingStateChanged(state: { phase: RecordingPhase | 'error' }): vo
  */
 void navigator.locks.request(
   'movoice-keep-alive',
-  () => new Promise<void>((resolve) => { void resolve; }),
+  () => new Promise<void>(() => { /* Keep the lock pending for this renderer's lifetime. */ }),
 );
 
 /**
