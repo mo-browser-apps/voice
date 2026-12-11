@@ -5,6 +5,8 @@ import {
 import type { BatchModel } from '../batch/BatchModel';
 
 const languages = new Set(['ar', 'de', 'el', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'vi', 'zh']);
+const endsInHanOrKana = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]$/u;
+const startsInHanOrKana = /^[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]/u;
 
 /**
  * Loads the Transcribe 2 encoder and decoder for local plain-text dictation.
@@ -52,10 +54,10 @@ export async function loadCohereTranscribe2(repo: string, progress?: ProgressCal
         if (text) chunks.push(text);
       }
       if (source === 'unklang' && chunks.length > 1) {
-        // Automatically detected Chinese and Japanese use no spaces at chunk boundaries.
-        const letters = chunks.join('').match(/\p{L}/gu) ?? [];
-        const cjk = letters.filter((letter) => /[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}]/u.test(letter));
-        if (cjk.length * 2 > letters.length) return chunks.join('');
+        return chunks.reduce((text, chunk, index) => {
+          const separator = endsInHanOrKana.test(chunks[index - 1]) || startsInHanOrKana.test(chunk) ? '' : ' ';
+          return text + separator + chunk;
+        });
       }
       return CohereAsrProcessor.join_chunks(chunks, source);
     },
