@@ -16,23 +16,20 @@ export const COHERE_BATCH_LOAD_OPTIONS = {
 } as const;
 
 /**
- * Returns Cohere-specific decode options for one inference request.
+ * Returns the decoding token limit for a 16 kHz audio buffer.
  */
-export function buildCohereBatchInferenceOptions(input: BatchRunInput): Record<string, unknown> {
-  const durationSeconds = input.samples.length / 16000;
-  return {
-    max_new_tokens: Math.ceil(durationSeconds * 10),
-  };
+export function getCohereMaxNewTokens(sampleCount: number): number {
+  const durationSeconds = sampleCount / 16000;
+  return Math.ceil(durationSeconds * 10);
 }
 
 /**
  * Builds full decode options for one Cohere request.
  */
 export function buildCohereBatchDecodeOptions(input: BatchRunInput): Record<string, unknown> {
-  const options: Record<string, unknown> = {};
+  const options: Record<string, unknown> = { max_new_tokens: getCohereMaxNewTokens(input.samples.length) };
   if (input.language !== null) {
     options.language = input.language;
   }
-  Object.assign(options, buildCohereBatchInferenceOptions(input));
   return options;
 }

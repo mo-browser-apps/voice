@@ -3,6 +3,7 @@ import {
   CohereAsrProcessor, Tensor, type ProgressCallback,
 } from '@huggingface/transformers';
 import type { BatchModel } from '../batch/BatchModel';
+import { getCohereMaxNewTokens } from './CohereBatchPolicy.ts';
 
 const languages = new Set(['ar', 'de', 'el', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'vi', 'zh']);
 const endsInHanOrKana = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]$/u;
@@ -48,6 +49,7 @@ export async function loadCohereTranscribe2(repo: string, progress?: ProgressCal
         const output = await model.generate({
           input_features: input_features.slice(null, [0, frames], null),
           decoder_input_ids: prompt,
+          max_new_tokens: getCohereMaxNewTokens(chunk.length),
         });
         if (!(output instanceof Tensor)) throw new Error('Expected Transcribe 2 token sequences');
         const text = tokenizer.batch_decode(output, { skip_special_tokens: true })[0].trim();
