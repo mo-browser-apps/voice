@@ -1,4 +1,4 @@
-import type { BrowserWindow } from '@mobrowser/api';
+import type { Browser, BrowserWindow } from '@mobrowser/api';
 
 /**
  * Owns singleton window reuse so each caller can expose a stable show intent.
@@ -19,6 +19,13 @@ export class SingletonWindow {
       return;
     }
     window.show();
+  }
+
+  /**
+   * Returns whether the browser shows the page of the current window.
+   */
+  owns(browser: Browser): boolean {
+    return this.window !== null && !this.window.isClosed && this.window.browser === browser;
   }
 
   /**

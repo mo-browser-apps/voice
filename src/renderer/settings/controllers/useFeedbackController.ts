@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FeedbackResult, type FeedbackAttachmentProto } from '../../gen/feedback';
 import { FeedbackService } from '../services/FeedbackService';
+import { getEmailError } from '../../utils/email';
 
 /**
  * Limits that the main process enforces too.
@@ -35,6 +36,7 @@ export function useFeedbackController(): {
   readonly draft: FeedbackDraft;
   readonly status: FeedbackStatus;
   readonly attachmentError: string | null;
+  readonly emailError: string | null;
   readonly canSend: boolean;
   readonly updateDraft: (changes: Partial<FeedbackFields>) => void;
   readonly attachFiles: () => Promise<void>;
@@ -48,7 +50,8 @@ export function useFeedbackController(): {
 
   const limitError = getLimitError(draft.files);
   const attachmentError = limitError ?? (hasPickFailed ? 'Could not attach the files.' : null);
-  const canSend = draft.text.trim() !== '' && limitError === null && status !== 'sending';
+  const emailError = getEmailError(draft.email);
+  const canSend = draft.text.trim() !== '' && limitError === null && emailError === null && status !== 'sending';
 
   function updateDraft(changes: Partial<FeedbackFields>): void {
     setDraft((current) => ({ ...current, ...changes }));
@@ -88,7 +91,7 @@ export function useFeedbackController(): {
     setStatus('editing');
   }
 
-  return { draft, status, attachmentError, canSend, updateDraft, attachFiles, removeFile, send, startOver };
+  return { draft, status, attachmentError, emailError, canSend, updateDraft, attachFiles, removeFile, send, startOver };
 }
 
 function toStatus(result: FeedbackResult): FeedbackStatus {
@@ -98,6 +101,13 @@ function toStatus(result: FeedbackResult): FeedbackStatus {
 }
 
 function getLimitError(files: readonly FeedbackAttachmentProto[]): string | null {
+  const empty = files.filter((file) => file.size === 0);
+  if (empty.length === 1) {
+    return `“${empty[0].name}” is empty. Remove it to send.`;
+  }
+  if (empty.length > 1) {
+    return `Empty: ${empty.map((file) => file.name).join(', ')}. Remove to send.`;
+  }
   const oversized = files.filter((file) => file.size > MAX_ATTACHMENT_BYTES);
   if (oversized.length > 0) {
     const names = oversized.map((file) => file.name).join(', ');

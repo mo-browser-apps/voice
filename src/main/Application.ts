@@ -21,6 +21,8 @@ import { registerHistoryIpc } from './sessions/History';
 import { registerDesktopIpc } from './system/DesktopService';
 import { registerApplicationMetadataIpc } from './system/ApplicationMetadataService';
 import { registerFeedbackIpc } from './feedback/FeedbackService';
+import { registerCrashReportIpc } from './crash/CrashReportService';
+import { pendingCrash } from './crash/CrashReports';
 import { UpdateChecker } from './system/UpdateChecker';
 
 /**
@@ -88,6 +90,7 @@ export class Application {
 
     registerDesktopIpc();
     registerFeedbackIpc();
+    registerCrashReportIpc((browser) => this.applicationWindow.owns(browser));
     registerPermissionsIpc(this.permissions, () => {
       void this.readiness.recompute();
     });
@@ -101,6 +104,8 @@ export class Application {
 
     await this.readiness.recompute();
     this.showInitialWindowIfNeeded();
+    // The application window asks whether to send the report of an earlier crash.
+    if (pendingCrash() !== undefined) this.applicationWindow.show();
 
     this.recordingController.onStateChange((status) => {
       this.overlayWindow.update(status);

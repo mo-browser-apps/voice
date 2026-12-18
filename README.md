@@ -40,7 +40,7 @@ To run the application, execute the following commands:
 ```bash
 npm install
 
-# Runs the application in the dev mode wit UI auto-reload enabled.
+# Runs the application in the dev mode with UI auto-reload enabled.
 npm run dev
 ```
 
@@ -54,9 +54,6 @@ npm install
 # Builds the application bundle for the platform it's launched on.
 npm run build
 ```
-
-Production Sentry telemetry is included only when `SENTRY_DSN` is set during the build.
-Release builds read it from the `SENTRY_DSN` GitHub Actions secret.
 
 Signed and notarized releases are built by the Drover release workflow in
 [.github/workflows/release.yml](.github/workflows/release.yml).

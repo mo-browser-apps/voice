@@ -1,7 +1,5 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import * as Sentry from '@sentry/react';
-import { initializeSentry } from './sentry';
 import { AboutApp } from './about/AboutApp';
 import { startTranscriptionRuntime } from './recording/transcription/TranscriptionRuntime';
 import './index.css';
@@ -41,10 +39,6 @@ document.documentElement.dataset.rendererWindow = rendererWindowKind ?? 'unknown
 document.body.dataset.rendererWindow = rendererWindowKind ?? 'unknown';
 document.title = rendererWindowKind === null ? 'MōVoice' : TITLE_BY_WINDOW[rendererWindowKind];
 
-void initializeSentry().catch((error: unknown) => {
-  console.warn('[Sentry] init failed:', error);
-});
-
 initTheme();
 
 const rootElement = document.getElementById('root');
@@ -59,11 +53,7 @@ if (rendererWindowKind === 'background') {
   const SelectedApp = rendererWindowKind === null ? null : APP_BY_WINDOW[rendererWindowKind];
   const appElement = SelectedApp === null ? <></> : React.createElement(SelectedApp);
 
-  ReactDOM.createRoot(rootElement, {
-    onCaughtError: Sentry.reactErrorHandler(),
-    onRecoverableError: Sentry.reactErrorHandler(),
-    onUncaughtError: Sentry.reactErrorHandler(),
-  }).render(
+  ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
       {appElement}
     </React.StrictMode>,

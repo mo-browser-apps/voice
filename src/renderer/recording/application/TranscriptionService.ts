@@ -284,7 +284,7 @@ export class TranscriptionService {
 
       audioDurationSeconds = audio.durationSeconds;
 
-      if (backend !== null && backend.mode === 'batch') {
+      if (backend?.mode === 'batch') {
         // Pass silence-padded samples to the model; the saved PCM stays unpadded.
         const paddedAudio = audio.withSilencePadding(SILENCE_PADDING_S);
         result = await backend.transcribe(

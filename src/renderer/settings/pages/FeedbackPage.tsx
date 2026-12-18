@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Paperclip, X } from 'lucide-react';
 import {
   MAX_ATTACHMENT_BYTES,
@@ -23,6 +24,7 @@ export function FeedbackPage(): React.JSX.Element {
     draft,
     status,
     attachmentError,
+    emailError,
     canSend,
     updateDraft,
     attachFiles,
@@ -31,6 +33,8 @@ export function FeedbackPage(): React.JSX.Element {
     startOver,
   } = useFeedbackController();
   const isSending = status === 'sending';
+  const [isEmailTouched, setIsEmailTouched] = useState(false);
+  const shownEmailError = isEmailTouched ? emailError : null;
 
   if (status === 'sent' || status === 'sent-without-files') {
     return (
@@ -38,7 +42,7 @@ export function FeedbackPage(): React.JSX.Element {
         <div className="feedback-page__header" role="status">
           <h1 className="feedback-page__heading">Thanks for your feedback!</h1>
           <p className="feedback-page__description">
-            {status === 'sent' ? 'Your message was sent.' : 'Feedback sent. Files could not be attached.'}
+            {status === 'sent' ? 'Your message was sent.' : 'Feedback sent. Files couldn’t be attached.'}
           </p>
         </div>
         <div>
@@ -106,10 +110,15 @@ export function FeedbackPage(): React.JSX.Element {
             disabled={isSending}
             placeholder="you@example.com"
             aria-describedby="feedback-email-hint"
+            aria-invalid={shownEmailError !== null}
             value={draft.email}
+            onBlur={() => { setIsEmailTouched(true); }}
             onChange={(event) => { updateDraft({ email: event.target.value }); }}
           />
           <p id="feedback-email-hint" className="feedback-form__hint">Only used to reply to you.</p>
+          {shownEmailError !== null && (
+            <p className="feedback-form__error" role="alert">{shownEmailError}</p>
+          )}
         </div>
 
         {draft.files.length > 0 && (

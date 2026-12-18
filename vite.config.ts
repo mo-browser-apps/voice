@@ -3,10 +3,6 @@ import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig, type UserConfig } from "vite"
 
-const buildTimeDefines = {
-  SENTRY_DSN: JSON.stringify(process.env.SENTRY_DSN ?? ""),
-}
-
 export default defineConfig(({ mode }) => {
   if (mode === "main") {
     return defineMainConfig()
@@ -26,7 +22,6 @@ function defineMainConfig(): UserConfig {
   return {
     root: path.resolve(__dirname, "./src/main"),
     define: {
-      ...buildTimeDefines,
       // The runtime API does not expose the update server, so bake it in from mobrowser.conf.json.
       __UPDATE_SERVER_URL__: JSON.stringify(readUpdateServerUrl()),
     },
@@ -60,7 +55,6 @@ function defineMainConfig(): UserConfig {
 function defineRendererConfig(): UserConfig {
   return {
     root: path.resolve(__dirname, "./src/renderer"),
-    define: buildTimeDefines,
     plugins: [react()],
     build: {
       outDir: path.resolve(__dirname, "./out/renderer"),
