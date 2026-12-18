@@ -1,4 +1,4 @@
-import { BrowserWindow } from '@mobrowser/api';
+import { BrowserWindow, type Browser } from '@mobrowser/api';
 import { attachPermissionHandler } from '../system/Permissions';
 import type { DockManager } from '../system/DockManager';
 import { rendererWindowUrl } from '../RendererWindowUrl';
@@ -38,6 +38,13 @@ export class ApplicationWindow {
    */
   show(): void {
     this.windowController.show();
+  }
+
+  /**
+   * Returns whether the browser shows the application window's page.
+   */
+  owns(browser: Browser): boolean {
+    return this.windowController.owns(browser);
   }
 
   /**

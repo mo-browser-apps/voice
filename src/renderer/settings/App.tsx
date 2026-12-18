@@ -12,6 +12,7 @@ import { AboutApp } from '../about/AboutApp';
 import { HistoryApp } from '../history/HistoryApp';
 import { DashboardPage } from './pages/DashboardPage';
 import { FeedbackPage } from './pages/FeedbackPage';
+import { CrashReportDialog } from './components/CrashReportDialog';
 import { ModelsPage } from './pages/ModelsPage';
 import { PermissionsPage } from './pages/PermissionsPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -107,6 +108,7 @@ function SettingsShell(): React.JSX.Element {
           </Routes>
         )}
       </main>
+      <CrashReportDialog />
     </div>
   );
 }

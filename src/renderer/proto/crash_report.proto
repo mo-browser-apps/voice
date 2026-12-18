@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+/**
+ * The crash of an earlier launch that the user has not answered yet.
+ */
+message PendingCrashResponse {
+  /**
+   * Whether there is a crash to ask about.
+   */
+  bool found = 1;
+
+  /**
+   * The whole report as it will be sent, formatted for reading.
+   */
+  string report_json = 2;
+
+  /**
+   * Whether the app's log can be added to the report.
+   */
+  bool has_log = 3;
+
+  /**
+   * Whether a crash dump can be added to the report.
+   */
+  bool has_dump = 4;
+}
+
+/**
+ * What the user added to the crash report.
+ */
+message SendCrashRequest {
+  /**
+   * What the user was doing, up to 1,000 characters, or empty.
+   */
+  string comment = 1;
+
+  /**
+   * Reply address the user typed, or empty.
+   */
+  string email = 2;
+
+  /**
+   * Whether to attach the app's log.
+   */
+  bool include_log = 3;
+
+  /**
+   * Whether to attach the crash dump.
+   */
+  bool include_dump = 4;
+}
+
+/**
+ * Outcome of sending a crash report.
+ */
+message SendCrashResponse {
+  /**
+   * One of sent, sent-without-files, refused or failed.
+   */
+  string result = 1;
+}
+
+/**
+ * Crash reports contract owned by the main process.
+ */
+service CrashReportService {
+  /**
+   * Returns the crash of an earlier launch to ask the user about.
+   */
+  rpc Pending(google.protobuf.Empty) returns (PendingCrashResponse);
+
+  /**
+   * Sends the pending crash with what the user added.
+   */
+  rpc Send(SendCrashRequest) returns (SendCrashResponse);
+
+  /**
+   * Deletes the pending crash without sending it.
+   */
+  rpc Decline(google.protobuf.Empty) returns (google.protobuf.Empty);
+}

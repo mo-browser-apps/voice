@@ -1,0 +1,68 @@
+/* ─── Crash Report Dialog ────────────────────────────────────────────────── */
+
+.crash-dialog {
+  width: min(480px, calc(100% - calc(var(--spacing) * 8)));
+  max-height: calc(100% - calc(var(--spacing) * 8));
+  margin: auto;
+  overflow-y: auto;
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--shadow-xl);
+}
+
+.crash-dialog::backdrop {
+  background-color: oklch(0% 0 0deg / 40%);
+}
+
+.crash-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+}
+
+.crash-dialog__close {
+  padding: calc(var(--spacing) * 1);
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+}
+
+.crash-dialog__close:hover {
+  background-color: var(--accent);
+}
+
+.crash-dialog__close:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.crash-dialog__option {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2);
+}
+
+.crash-dialog__note {
+  display: block;
+}
+
+.crash-dialog__details {
+  max-height: 200px;
+  overflow: auto;
+  padding: calc(var(--spacing) * 3);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.crash-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--spacing) * 2);
+}
