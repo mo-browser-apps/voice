@@ -1,59 +1,54 @@
 # MōVoice
 
-<p align="center">
-  <img src=".github/assets/logo.webp" width="280px" alt="MōVoice logo">
-</p>
+Dictate on your Mac. Press a shortcut, speak, and MōVoice pastes the text into the app you're typing in. Speech
+recognition runs on your Mac.
 
-<p align="center">
-  <strong>Dictate and convert speech into text.</strong>
-</p>
-
-<p align="center">
-    <a href="https://github.com/topics/mobrowser">
-      <img src="https://img.shields.io/badge/built%20with-mobrowser-blue.svg?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8xIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA3Mi42IDgyLjEiPjxkZWZzPjxzdHlsZT4uc3Qwe2ZpbGw6I2ZmZn08L3N0eWxlPjwvZGVmcz48ZyBpZD0ibG9nb21hcmsiPjxwYXRoIGlkPSJQYXRoNSIgZD0iTS43IDYxLjFjLS40LS43LS42LTEuNS0uNy0yLjRWMjMuNWMwLTEuOSAxLjMtNC4yIDIuOS01LjNsLjMtLjJMMzMuMi43YzEuNi0uOSA0LjItMSA2LS4ybC4zLjIgMzAgMTcuNGMuOC41IDEuNSAxLjIgMiAybC4yLjRjLjUuOC44IDEuOC45IDIuN3YzNS4yYzAgMS0uMyAxLjktLjcgMi43bC0uMi40LS4yLjRjLS40LjctMSAxLjMtMS43IDEuOGwtLjMuMi0zMCAxNy40Yy0xLjYuOS00LjIgMS02IC4ybC0uMy0uMkwzLjEgNjMuOGMtLjgtLjUtMS41LTEuMi0yLTJsLS4yLS40LS4yLS40WiIgc3R5bGU9ImZpbGw6IzRmOTRmZiIvPjxnIGlkPSJHcm91cCI+PHBhdGggaWQ9IlNoYXBlNCIgZD0iTTU4LjIgMzYuNUg0NC43Yy0uNCAwLS44LjItMSAuNC0uMy4zLS40LjctLjQgMS4xdjEzLjRjMCAuNCAwIC44LjQgMS4xLjMuMy43LjQgMSAuNGgxMy41Yy40IDAgLjgtLjIgMS0uNC4zLS4zLjQtLjcuNC0xLjFWMzhjMC0uNCAwLS44LS40LTEuMS0uMy0uMy0uNy0uNC0xLS40Wm0tMi45IDEyLjFjMCAuNS0uMy45LS43LjloLTYuMmMtLjQgMC0uNy0uNC0uNy0uOXYtNy43YzAtLjUuMy0uOS43LS45aDYuMmMuNCAwIC43LjQuNy45djcuN1oiIGNsYXNzPSJzdDAiLz48cGF0aCBpZD0iUmVjdGFuZ2xlIiBkPSJNNDMuNiAyOS45aDE1Ljh2My44SDQzLjZ6IiBjbGFzcz0ic3QwIi8+PHBhdGggaWQ9IlBhdGg2IiBkPSJNMTIgMjkuNmg4bDUuNyAxNi43IDUuNi0xNi43aDcuNXYyMy4zaC01VjM1LjdoLS4xbC01LjkgMTcuMmgtNC41bC02LTE3LjJoLS4ydjE3LjJIMTJWMjkuNnoiIGNsYXNzPSJzdDAiLz48L2c+PC9nPjwvc3ZnPg==" alt="Built with MoBrowser"></a>
-    <a href="https://github.com/topics/typescript">
-      <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
-    </a>
-    <a href="https://github.com/topics/vite">
-      <img src="https://img.shields.io/badge/Vite-007ACC?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"/>
-    </a>
-    <a href="https://github.com/topics/react">
-      <img src="https://img.shields.io/badge/React-007ACC?style=for-the-badge&logo=react&logoColor=white" alt="React"/>
-    </a>
-</p>
+<img src=".github/assets/app-preview.webp" width="100%" alt="MōVoice dashboard while recording">
 
 ## Features
 
-- Press a shortcut to record; press again to stop and paste text into the focused window.
-- Local speech-to-text recognition, no internet required.
-- Menu bar tray with quick access to recording, settings, and history.
-- Transcription history with audio playback and per-session metadata.
+- Press a shortcut to start recording and again to stop. The text is pasted into the focused app.
+- Speech models run locally. Download, switch and delete them in Settings.
+- A menu bar icon for recording, settings and history.
+- History of every transcription, with audio playback.
+- A dashboard of words dictated, words per minute and time saved.
+- Built with [MōBrowser](https://teamdev.com/mobrowser/), React and TypeScript.
 
-## Requirements
+## Download
 
-- Node.js 24+
+Download MōVoice for Apple silicon Macs from [teamdev.com/mo-apps/movoice](https://teamdev.com/mo-apps/movoice/).
 
-## Running
+## Development
 
-To run the application, execute the following commands:
+Requirements:
 
-```bash
-npm install
-
-# Runs the application in the dev mode with UI auto-reload enabled.
-npm run dev
-```
-
-## Building
-
-To build the application, run the following commands:
+- macOS 14 or later on Apple silicon.
+- [Node.js](https://nodejs.org/en/download/) 24.14.1 or later.
+- Xcode Command Line Tools, for the native module: `xcode-select --install`.
 
 ```bash
 npm install
-
-# Builds the application bundle for the platform it's launched on.
-npm run build
+npm run dev        # run the app
+npm test
+npm run lint
+npm run typecheck
+npm run build      # production build
 ```
 
-Signed and notarized releases are built by the Drover release workflow in
-[.github/workflows/release.yml](.github/workflows/release.yml).
+Pasting into other apps needs the Accessibility permission in System Settings.
+
+## Releases
+
+Drover builds, signs and publishes releases with [release.yml](.github/workflows/release.yml).
+It also sets `app.updateServerUrl`, so builds from source don't check for updates.
+
+## Project Layout
+
+- `src/main/`: app lifecycle, menu bar icon, shortcuts, recording sessions, history and settings.
+- `src/renderer/`: the React UI, speech recognition and model downloads.
+- `src/native/`: macOS integration: pasting, restoring the focused app and the recording overlay.
+- `test/`: unit tests.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
