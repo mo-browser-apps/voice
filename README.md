@@ -28,6 +28,7 @@ Requirements:
 
 ```bash
 npm install
+npm run gen        # generate IPC code; run again after changing a .proto file
 npm run dev        # run the app
 npm test
 npm run lint
